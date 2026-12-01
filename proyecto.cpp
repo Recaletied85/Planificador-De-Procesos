@@ -245,11 +245,13 @@ int main() {
         s.totalCiclos++;
         cout << "CICLO " << s.totalCiclos << endl;
 
-        if (colocarProceso(s, proceso.id, proceso.tam, proceso.cuanto)) {
+        RounRobin(s);
 
-            Bloque entrante = proceso; // Proceso que sí entró en este ciclo
+        if (colocarProceso(s, proceso.id, proceso.tam, proceso.cuanto)) {
+            Bloque entrante = proceso;
             cout << "Entrando: [" << entrante.id << "," << entrante.tam << "," << entrante.cuanto << "]" << endl;
             randomProceso(proceso, s);
+            imprimirLista(s);
             imprimirMemoria(s.memoria);
             verificarHuecos(entrante, s);
         
@@ -257,7 +259,6 @@ int main() {
             cout << "proceso: " << proceso.id << " en espera" << endl;
         }
 
-        RounRobin(s);
         retrasarElCiclo(2000);
         
         if (detenerSimulador(s)) {
