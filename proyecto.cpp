@@ -101,19 +101,13 @@ bool colocarProceso(Simulador& simulador, int id, int tam, int cuanto) {
     }
 
     int sobrante = simulador.memoria[indice].tam - tam;
-    if (sobrante >= simulador.particionMin) {
-        simulador.memoria[indice].id = id;
-        simulador.memoria[indice].tam = tam;
-        simulador.memoria[indice].cuanto = cuanto;
-        simulador.memoria[indice].cicloActual = simulador.totalCiclos;
+    simulador.memoria[indice].id = id;
+    simulador.memoria[indice].tam = tam;
+    simulador.memoria[indice].cuanto = cuanto;
+    simulador.memoria[indice].cicloActual = simulador.totalCiclos;
 
-        Bloque nuevo_hueco = {0, sobrante, 0, 0};
-        simulador.memoria.insert(simulador.memoria.begin() + indice + 1, nuevo_hueco);
-    } else {
-        simulador.memoria[indice].id = id;
-        simulador.memoria[indice].cuanto = cuanto;
-        simulador.memoria[indice].cicloActual = simulador.totalCiclos;
-    }
+    Bloque nuevo_hueco = {0, sobrante, 0, 0};
+    simulador.memoria.insert(simulador.memoria.begin() + indice + 1, nuevo_hueco);
 
     simulador.cola_rr.push(id);
     return true;
@@ -274,4 +268,3 @@ int main() {
 
     return 0;
 }
-
