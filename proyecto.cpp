@@ -89,13 +89,8 @@ int mejorAjuste(const vector<Bloque>& memoria, int tamRequerido) {
 }
 
 bool colocarProceso(Simulador& simulador, int id, int tam, int cuanto) {
-    int indice = -1;
+    int indice = (simulador.algoritmo == 1)  ? primerAjuste(simulador.memoria, tam) : mejorAjuste(simulador.memoria, tam);
 
-    if (simulador.algoritmo == 1) {
-        indice = primerAjuste(simulador.memoria, tam);
-    } else {
-        indice =  mejorAjuste(simulador.memoria, tam);
-    }
     if (indice == -1) {
         return false; // No hay espacio disponible
     }
@@ -109,7 +104,6 @@ bool colocarProceso(Simulador& simulador, int id, int tam, int cuanto) {
     Bloque nuevo_hueco = {0, sobrante, 0, 0};
     simulador.memoria.insert(simulador.memoria.begin() + indice + 1, nuevo_hueco);
 
-    simulador.cola_rr.push(id);
     return true;
 }
 
@@ -166,13 +160,19 @@ void randomProceso(Bloque &procesoBase, const Simulador &simulador){
     procesoBase.cicloActual = 0;
 }
 
-void RounRobin(Simulador &simulador){
+void rounRobin(Simulador &simulador, int idEntrante = -1){
     if(simulador.cola_rr.empty()){
+        if(idEntrante != -1){
+            simulador.cola_rr.push(idEntrante);
+            imprimirLista(simulador);
+        }
         return;
     }
+
     int atenderproc= simulador.cola_rr.front();
     simulador.cola_rr.pop();
     int indice=BuscarProc(simulador.memoria, atenderproc);
+
     if(indice !=-1){
         Bloque &proceso= simulador.memoria[indice];
         cout << "Atendiendo: " << endl;
@@ -180,10 +180,16 @@ void RounRobin(Simulador &simulador){
         proceso.cuanto -= simulador.cuantoSistema;
         if(proceso.cuanto>0){ 
             simulador.cola_rr.push(proceso.id);
+            if(idEntrante != -1){
+                simulador.cola_rr.push(idEntrante);
+            }
             imprimirLista(simulador);
             imprimirMemoria(simulador.memoria);
         }else {
             proceso.cuanto=0;
+            if (idEntrante != -1) {
+                simulador.cola_rr.push(idEntrante);
+            }
             imprimirLista(simulador);
             cout << "Descargando: "<< endl;;
             cout <<"["<< proceso.id<<","<<proceso.tam<<","<<proceso.cuanto<<"]\n";
@@ -245,13 +251,13 @@ int main() {
         s.totalCiclos++;
         cout << "CICLO " << s.totalCiclos << endl;
 
-        RounRobin(s);
+        int idEntrante = -1;
 
         if (colocarProceso(s, proceso.id, proceso.tam, proceso.cuanto)) {
             Bloque entrante = proceso;
+            idEntrante = entrante.id;
             cout << "Entrando: [" << entrante.id << "," << entrante.tam << "," << entrante.cuanto << "]" << endl;
             randomProceso(proceso, s);
-            imprimirLista(s);
             imprimirMemoria(s.memoria);
             verificarHuecos(entrante, s);
         
@@ -259,8 +265,9 @@ int main() {
             cout << "proceso: " << proceso.id << " en espera" << endl;
         }
 
+        rounRobin(s, idEntrante);
         retrasarElCiclo(2000);
-        
+
         if (detenerSimulador(s)) {
             salir = true;
         }
