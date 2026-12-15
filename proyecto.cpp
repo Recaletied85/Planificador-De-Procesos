@@ -1,3 +1,5 @@
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
 #include <iostream>
 #include <vector>
 #include <queue>
@@ -89,7 +91,7 @@ int mejorAjuste(const vector<Bloque>& memoria, int tamRequerido) {
 }
 
 bool colocarProceso(Simulador& simulador, int id, int tam, int cuanto) {
-    int indice = (simulador.algoritmo == 1)  ? primerAjuste(simulador.memoria, tam) : mejorAjuste(simulador.memoria, tam);
+    int indice = (simulador.algoritmo == 1) ? primerAjuste(simulador.memoria, tam) : mejorAjuste(simulador.memoria, tam);
 
     if (indice == -1) {
         return false; // No hay espacio disponible
@@ -101,8 +103,10 @@ bool colocarProceso(Simulador& simulador, int id, int tam, int cuanto) {
     simulador.memoria[indice].cuanto = cuanto;
     simulador.memoria[indice].cicloActual = simulador.totalCiclos;
 
-    Bloque nuevo_hueco = {0, sobrante, 0, 0};
-    simulador.memoria.insert(simulador.memoria.begin() + indice + 1, nuevo_hueco);
+    if (sobrante > 0) {
+        Bloque nuevo_hueco = {0, sobrante, 0, 0};
+        simulador.memoria.insert(simulador.memoria.begin() + indice + 1, nuevo_hueco);
+    }
 
     return true;
 }
