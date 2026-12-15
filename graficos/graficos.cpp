@@ -26,7 +26,7 @@ void dibujarMapaMemoria(const Simulador& sim) {
     for (int i = 0; i < ANCHO_BARRA; i++) cout << "-";
     cout << "+\n";
     cout << "Leyenda: " << (char)219 << " Proceso activo   " << (char)176 << " Espacio libre\n";
-}
+
 
 
 
