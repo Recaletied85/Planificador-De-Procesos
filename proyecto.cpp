@@ -26,7 +26,7 @@ struct Simulador {
     int totalCiclos=0;
 
 };
-
+#include "graficos.cpp"
 void capturar(struct Simulador &simulador){
     int opcionMemoria;
     do {
@@ -266,6 +266,7 @@ int main() {
         }
 
         rounRobin(s, idEntrante);
+        dibujarMapaMemoria(s);
         retrasarElCiclo(2000);
 
         if (detenerSimulador(s)) {
