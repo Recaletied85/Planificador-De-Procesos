@@ -7,12 +7,16 @@
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
-                "${file}",
+                "${workspaceFolder}\\main.cpp",
+                "${workspaceFolder}\\modelo\\Modelo.cpp",
+                "${workspaceFolder}\\vista\\Vista.cpp",
+                "${workspaceFolder}\\vista\\Graficos.cpp",
+                "${workspaceFolder}\\controlador\\Controlador.cpp",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}\\proyecto.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"

@@ -1,4 +1,10 @@
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <iostream>
+#include <queue>
+#include "Graficos.h"
 
+using namespace std;
 
 void dibujarMapaMemoria(const Simulador& sim) {
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
