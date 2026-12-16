@@ -105,5 +105,5 @@ Abrir la carpeta `Planificador-De-Procesos`, abrir `main.cpp` y seleccionar **Ru
 | `algoritmos-colocacion` | Algoritmos de Primer Ajuste, Mejor Ajuste, partición de bloques, condensación e integración MVC. |
 | `funcionesImprimir` | Captura de parámetros iniciales e impresión de estado en consola. |
 | `Graficos` | Primera versión del mapa visual de memoria a color en terminal. |
-| `Proyecto-con-modelo-MVC` | Refactorización del simulador bajo la arquitectura Modelo-Vista-Controlador. |
+| `Proyecto-con-modelo-MVC` | Se cambio la estructura del proyecto a la arquitectura de software MVC |
 | `V2graficos` | Seguda versión del mapa visual de memoria a color en terminal |
