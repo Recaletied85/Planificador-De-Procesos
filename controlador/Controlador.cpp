@@ -4,11 +4,10 @@
 #include <conio.h>
 #include <ctime>
 
-void rounRobin(Simulador& simulador, int idEntrante) {
+void rounRobin(Simulador& simulador, int idEntrante, ResumenCiclo& resumen) {
     if (simulador.cola_rr.empty()) {
         if (idEntrante != -1) {
             simulador.cola_rr.push(idEntrante);
-            imprimirLista(simulador);
         }
         return;
     }
@@ -19,27 +18,25 @@ void rounRobin(Simulador& simulador, int idEntrante) {
 
     if (indice != -1) {
         Bloque& proceso = simulador.memoria[indice];
-        mostrarProcesoAtendido(proceso);
+        resumen.huboAtendido = true;
         proceso.cuanto -= simulador.cuantoSistema;
+
         if (proceso.cuanto > 0) {
+            resumen.procesoAtendido = proceso;
+            resumen.fueDescargado = false;
             simulador.cola_rr.push(proceso.id);
             if (idEntrante != -1) {
                 simulador.cola_rr.push(idEntrante);
             }
-            imprimirLista(simulador);
-            imprimirMemoria(simulador.memoria);
         } else {
             proceso.cuanto = 0;
+            resumen.procesoAtendido = proceso;
+            resumen.fueDescargado = true;
             if (idEntrante != -1) {
                 simulador.cola_rr.push(idEntrante);
             }
-            imprimirLista(simulador);
-            mostrarProcesoDescargado(proceso);
             proceso.id = 0;
-            imprimirMemoria(simulador.memoria);
-            if (condensarHueco(simulador.memoria)) {
-                mostrarCondensacion(simulador.memoria);
-            }
+            resumen.huboCondensacion = condensarHueco(simulador.memoria);
         }
     }
 }
@@ -48,6 +45,7 @@ bool detenerSimulador(const Simulador& simulador) {
     while (_kbhit()) {
         char tecla = static_cast<char>(_getch());
         if (tecla == 's' || tecla == 'S') {
+            restaurarConsola();
             mostrarFinSimulador(simulador.totalCiclos);
             return true;
         }
@@ -61,8 +59,11 @@ void retrasarElCiclo(int milisegundos) {
 }
 
 void ejecutarSimulador() {
+    inicializarConsola();
+
     Simulador s;
     capturar(s);
+    prepararPantallaSimulacion();
 
     s.memoria.push_back({0, s.tamMemoria, 0, 0});
     Bloque proceso = {0, 0, 0, 0};
@@ -71,28 +72,25 @@ void ejecutarSimulador() {
     bool salir = false;
     while (!salir) {
         s.totalCiclos++;
-        mostrarInicioCiclo(s.totalCiclos);
-
+        ResumenCiclo resumen;
         int idEntrante = -1;
 
         if (colocarProceso(s, proceso.id, proceso.tam, proceso.cuanto)) {
-            Bloque entrante = proceso;
-            idEntrante = entrante.id;
-            mostrarProcesoEntrante(entrante);
+            resumen.entroProceso = true;
+            resumen.procesoEntrante = proceso;
+            idEntrante = proceso.id;
             randomProceso(proceso, s);
-            imprimirMemoria(s.memoria);
-            verificarHuecos(entrante, s);
         } else {
-            mostrarProcesoEnEspera(proceso.id);
+            resumen.entroProceso = false;
+            resumen.procesoEspera = proceso;
         }
 
-        rounRobin(s, idEntrante);
-        dibujarMapaMemoria(s);
+        rounRobin(s, idEntrante, resumen);
+        renderizarVistaMinimalista(s, resumen);
         retrasarElCiclo(2000);
 
         if (detenerSimulador(s)) {
             salir = true;
         }
-        mostrarSaltoLinea();
     }
 }
