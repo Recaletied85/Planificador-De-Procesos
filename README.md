@@ -98,6 +98,8 @@ Abrir la carpeta `Planificador-De-Procesos`, abrir `main.cpp` y seleccionar **Ru
 ---
 
 ## Ramas del Repositorio
+https://drive.google.com/drive/folders/1Fvf1Jz1PjhhzUpENNsw3cPlKyjHhizCv?usp=sharing
+Aqui el link de drive para descargar la maquina virtual
 
 | Rama | Descripción |
 | :--- | :--- |
